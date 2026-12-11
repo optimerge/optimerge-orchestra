@@ -2,6 +2,8 @@
 
 This is a library in progress. The only published materials are the [Japanese setup prompt](../PROMPT.md) and the [fictional Markdown project examples](../example/projects/demo.md).
 
+The library is free to read and learn from, with no paywall or paid course. Useful contributions come from trying things in your own environment, explaining the limits, and linking to verified original sources from around the world.
+
 ## What belongs here
 
 - **Prompts and skills:** small instructions for task intake, research handoffs, source checks, and project summaries.

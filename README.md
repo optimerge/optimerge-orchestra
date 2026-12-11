@@ -4,6 +4,10 @@ A growing library of practical tools, skills, prompts, and examples for **Human 
 
 OpenAI dots is one option for the everyday conversation. Obsidian is one way to work with the Markdown files. Neither is required, and this kit does not automatically sync accounts or services.
 
+## Learn by doing
+
+Practical knowledge should be freely accessible. This library has no paywall and no paid AI courses. Start with your own assistant, try one real task, and share what worked and what did not. We welcome contributions from anywhere. Check claims against original sources, say what you verified yourself, and link to useful material instead of reposting it.
+
 ## Start with one task
 
 1. Copy the [setup prompt (Japanese)](PROMPT.md) into your assistant. Start with a fictional project or public information, in a new local folder rather than an existing vault.
