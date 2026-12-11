@@ -1,20 +1,24 @@
 # The Optimerge Orchestra
 
-第一AI秘書と専門AIを分けても、承認済みの判断から仕事を再開できる、小さなパーソナルAIのスターターです。正本は自分のMarkdownに置きます。Obsidianは閲覧・編集の選択肢、OpenAI dotsは対話窓口の一例です。
+A growing library of practical tools, skills, prompts, and examples for **Human OS**: ways to work with several AI assistants without losing track of decisions when you switch between them. Use one assistant as your everyday starting point, hand specialist work to the right tool, and keep the approved project record in Markdown you control.
 
-- [セットアップ用プロンプト](PROMPT.md)：自分のdotsに貼り付けて、利用できる環境を確かめる
-- [案件カード](example/projects/demo.md)／[決定ログ](example/decisions/demo.md)／[次の作業](example/tasks/next.md)／[未承認の提案](example/inbox/demo-rev3.md)
-- [Optimerge Journalの実践編](https://optimerge.net/issues/issue-004/)：構成図と手動・読み取り・承認付き書き戻しの違い
+OpenAI dots is one option for the everyday conversation. Obsidian is one way to work with the Markdown files. Neither is required, and this kit does not automatically sync accounts or services.
 
-## 最初の一件を回す
+## Start with one task
 
-1. Markdown例を、自分だけがアクセスできる新しい作業フォルダに置きます。既存のVaultを置き換えないでください。
-2. 公開情報だけの架空案件を一つ選び、案件カードを専門担当へ手渡します。
-3. 専門担当はInboxに、差分・出典・参照した版を返します。人が承認した場合だけ正本を更新します。
-4. 別のAIに最新版だけを渡し、「目的・承認済みの判断・次の一手」を言えるか試します。
+1. Copy the [setup prompt (Japanese)](PROMPT.md) into your assistant. Start with a fictional project or public information, in a new local folder rather than an existing vault.
+2. Give a specialist the [project card](example/projects/demo.md) by hand. Keep [decisions](example/decisions/demo.md), [next actions](example/tasks/next.md), and [unapproved proposals](example/inbox/demo-rev3.md) separate.
+3. Have the specialist return the proposed change, its source, and the revision it used. A person approves the change before it becomes part of the project record.
+4. Give a different assistant only the latest card. It should be able to state the goal, the last approved decision, and the next action without seeing the chat history.
 
-まずは手渡しで再現してください。一斉同期を自動化するソフトウェアではありません。接続の可否はサービス・端末・アカウントの権限次第です。実際のVault、案件データ、認証情報はこの公開リポジトリに置かないでください。
+Read the [Optimerge Journal guide (Japanese)](https://optimerge.net/issues/issue-004/) for the architecture and how to move from a manual handoff to read-only connectors and, later, approved write-back. What connects depends on the service, account, device, and permissions.
 
-## 改善案を歓迎します
+## Explore the library
 
-[Issues](https://github.com/optimerge/optimerge-orchestra/issues)に、使ったAI、手渡しか接続か、つまずいた箇所、こうなれば助かるという案を、公開可能な架空例でお寄せください。実在の顧客データ、秘密、個人の作業パス、非公開の画面は載せないでください。
+See the [toolkit index](toolkits/README.md) for what is available now and what a useful contribution looks like. This repository starts with the setup prompt and Markdown examples; it does not ship an automated connector.
+
+## Contribute
+
+Start with an [Issue](https://github.com/optimerge/optimerge-orchestra/issues): say what you tried, which tools and access level you used, what did not work, and how to reproduce it with fictional or public information. If you have a small, tested improvement, open a [pull request](https://github.com/optimerge/optimerge-orchestra/pulls) with a link to that Issue and describe how you tested it. The Optimerge owner makes the final decision on what gets merged.
+
+Do not submit private vaults, credentials, secrets, personal information, customer files, or screenshots of private work. For ideas from Instagram, LINE, or elsewhere, credit the original source and link to it. Do not reproduce third-party posts, screenshots, proprietary content, or assets without permission.
