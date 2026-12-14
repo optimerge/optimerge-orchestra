@@ -19,7 +19,9 @@ Read the [Optimerge Journal guide (Japanese)](https://optimerge.net/issues/issue
 
 ## Explore the library
 
-See the [toolkit index](toolkits/README.md) for what is available now and what a useful contribution looks like. This repository starts with the setup prompt and Markdown examples; it does not ship an automated connector.
+See the [toolkit index](toolkits/README.md) for what is available now and what a useful contribution looks like. This repository includes the setup prompt, Markdown examples and independent skills; it does not ship an automated connector.
+
+- [Distimerge (v0.3.0)](skills/distimerge/README.md) — a free, MIT-licensed skill for reproducible Four Pillars calculations and personal reflection. Local computation; tested with Claude Code. Japanese guide; no extra API key required. See the skill-specific license and limitations.
 
 ## Contribute
 

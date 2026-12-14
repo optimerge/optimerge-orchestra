@@ -1,6 +1,6 @@
 # Toolkit index
 
-This library is in progress. Available now: the [Japanese setup prompt](../PROMPT.md), [fictional Markdown project examples](../example/projects/demo.md), and [shared-context starter with a Japanese guide](shared-context/README.md).
+This library is in progress. Available now: the [Japanese setup prompt](../PROMPT.md), [fictional Markdown project examples](../example/projects/demo.md), [shared-context starter with a Japanese guide](shared-context/README.md), and [Distimerge, a free Four Pillars skill](../skills/distimerge/README.md).
 
 The library is free to read and learn from, with no paywall or paid course. Useful contributions come from trying things in your own environment, explaining the limits, and linking to verified original sources from around the world.
 
