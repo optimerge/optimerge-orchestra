@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Distimerge — offline Four Pillars</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 system-ui,sans-serif;color:#223249;background:#f1eddf}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 32px,680px);margin:32px auto 64px}
+h1{font:400 clamp(40px,8vw,64px)/1.1 Georgia,serif;margin:0 0 .25em}h2{font-size:22px;line-height:1.35}
+p{margin:.6em 0 1em}.eyebrow{font:600 12px/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#486168}
+.panel{padding:20px;border:1px solid #a4b4b6;border-radius:10px;background:#faf6ea;margin:20px 0}
+form{display:grid;gap:16px}label{display:block;font-weight:600}input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;max-width:100%;padding:10px;border:1px solid #7e918f;border-radius:6px;background:white;color:#223249}
+button{min-height:44px;padding:10px 16px;border:1px solid #263a51;border-radius:6px;background:#263a51;color:#fff;cursor:pointer}
+button.secondary{background:transparent;color:#263a51}button:disabled{opacity:.55;cursor:not-allowed}
+small{font-size:13px;color:#486168}textarea{min-height:260px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:14px;user-select:text}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.error{color:#9b2e24;font-weight:650}[hidden]{display:none!important}
+</style></head><body><main>
+<p class="eyebrow">Optimerge · Distimerge v0.3.0 · offline</p>
+<h1>Distimerge</h1>
+<p>四柱推命の命式を手元で計算し、自分の好きなAIへ。<br>Calculate your Four Pillars chart locally, then choose your own AI.</p>
+<p><strong>通信・保存なし / No network requests or storage.</strong> 結果をAIに貼るとそのサービスへ情報が渡ります。命式から出生情報が推測される場合があります。</p>
+<form id="form" class="panel" autocomplete="off">
+<label>生年月日 / Date of birth <input id="date" type="date" min="1900-01-01" max="2100-12-31" required></label>
+<label>出生時刻 / Birth time（不明なら空欄 / leave blank if unknown）<input id="time" type="time"></label>
+<label>出生地の時差 / IANA time zone <input id="zone" type="text" value="Asia/Tokyo" required placeholder="Asia/Tokyo"><small>例 / e.g. Asia/Tokyo, America/New_York, Europe/London</small></label>
+<label>日付の切替 / Day boundary <select id="boundary"><option value="both">両方 / Compare both</option><option value="midnight">0時 / Midnight</option><option value="zi23">23時 / Zi hour (23:00)</option></select></label>
+<button type="submit">命式を計算 / Calculate</button>
+<button type="button" id="example" class="secondary">架空の例を試す / Try fictional example</button>
+<p id="error" class="error" role="alert" hidden></p>
+</form>
+<section id="result" class="panel" hidden>
+<h2>命式と解釈のきっかけ / Chart &amp; reflection</h2>
+<p><small>真太陽時未実装。名前・住所不要。占いによる性格や将来の確定判断はできません。</small></p>
+<label for="output">結果 / Result</label><textarea id="output" readonly></textarea>
+<div class="actions"><button id="copy">AIへの指示をコピー / Copy AI prompt</button><button id="clear" class="secondary">消去 / Clear</button></div>
+<p id="status" role="status"></p>
+</section>
+<p><small>Derived solar-term table: lunar-javascript 1.7.7 (MIT, 6tail). See the accompanying MIT license notices. Use your own judgment; not a medical or predictive tool.</small></p>
+</main><script>/* DISTIMERGE_JS */</script>
+<script>
+(() => {
+ const el=id=>document.getElementById(id);
+ const form=el('form'), out=el('output'), error=el('error'), result=el('result'), status=el('status');
+ let resultText='';
+ const show=()=>{
+  error.hidden=true; result.hidden=true; resultText=''; out.value=''; status.textContent='';
+  try {
+   const chart=Distimerge.computeChart({date:el('date').value,time:el('time').value||null,timeZone:el('zone').value.trim(),dayBoundary:el('boundary').value});
+   resultText=Distimerge.renderText(chart); out.value=resultText; result.hidden=false;
+  }catch(e){error.textContent=e.message;error.hidden=false;}
+ };
+ form.addEventListener('submit',e=>{e.preventDefault();show();});
+ el('example').addEventListener('click',()=>{el('date').value='2001-03-15';el('time').value='';el('zone').value='Asia/Tokyo';el('boundary').value='both';show();});
+ el('copy').addEventListener('click',async()=>{
+  const prompt='以下はDistimerge v0.3.0で計算した結果です。計算結果と伝統的な見立てを分け、候補や注意事項を省かないでください。自然で分かりやすい日本語で、本人の経験に照らせる振り返りの問いを一つ示してください。性格・健康・将来を断定せず、追加の個人データを求めないでください。\n\n'+resultText;
+  try{await navigator.clipboard.writeText(prompt);status.textContent='コピーしました / Copied';}
+  catch{out.value=prompt;out.focus();out.select();status.textContent='選択しました。端末のコピー操作を使用してください / Selected; use your device’s Copy command.';}
+ });
+ el('clear').addEventListener('click',()=>{form.reset();resultText='';out.value='';error.hidden=true;status.textContent='';result.hidden=true;});
+})();
+</script></body></html>
